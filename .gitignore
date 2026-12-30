@@ -1,0 +1,14 @@
+# 运行期生成的文件，禁止提交
+config.json
+relay.secret
+bootstrap-access.txt
+*.sqlite3
+*.sqlite3-*
+*.pem
+*.key
+tls/
+vendor/
+__pycache__/
+*.pyc
+*.log
+.DS_Store

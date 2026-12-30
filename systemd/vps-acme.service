@@ -1,0 +1,13 @@
+[Unit]
+Description=Issue or renew the public IP HTTPS certificate
+After=haproxy.service network-online.target
+Wants=network-online.target
+Requires=haproxy.service
+
+[Service]
+Type=oneshot
+ExecStart=/opt/vps-stack/renew-cert.sh
+TimeoutStartSec=120
+UMask=0077
+ProtectHome=true
+PrivateTmp=true

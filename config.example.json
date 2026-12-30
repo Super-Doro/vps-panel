@@ -1,0 +1,8 @@
+{
+  "public_ip": "203.0.113.10",
+  "interface": "eth0",
+  "reality_server": "www.microsoft.com",
+  "reality_short_id": "0123456789abcdef",
+  "reality_private": "REPLACE_WITH_REALITY_PRIVATE_KEY",
+  "reality_public": "REPLACE_WITH_REALITY_PUBLIC_KEY"
+}

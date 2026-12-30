@@ -1,0 +1,49 @@
+Rule feed provenance and licenses
+
+The Clash/Mihomo rule files mirror the release branch of Loyalsoldier/clash-rules.
+The feed manifest records the upstream commit and checksums for the served files.
+
+Project: https://github.com/Loyalsoldier/clash-rules
+Release branch: https://github.com/Loyalsoldier/clash-rules/tree/release
+Build workflow: https://github.com/Loyalsoldier/clash-rules/blob/master/.github/workflows/run.yml
+Project license (GPL-3.0): https://github.com/Loyalsoldier/clash-rules/blob/master/LICENSE
+
+Upstream rule inputs
+
+- applications.txt comes from the project's hidden branch.
+  https://github.com/Loyalsoldier/clash-rules/blob/hidden/applications.txt
+- private.txt, icloud.txt and tld-not-cn.txt use Loyalsoldier/domain-list-custom (MIT).
+  https://github.com/Loyalsoldier/domain-list-custom/blob/master/LICENSE
+- apple.txt and google.txt use felixonmars/dnsmasq-china-list (WTFPL v2).
+  https://github.com/felixonmars/dnsmasq-china-list/blob/master/LICENSE
+- direct.txt, proxy.txt, reject.txt and gfw.txt use Loyalsoldier/v2ray-rules-dat (GPL-3.0).
+  That build draws on other projects including dnsmasq-china-list, domain-list-custom,
+  v2fly/domain-list-community (MIT), and gfwlist (LGPL 2.1).
+  https://github.com/Loyalsoldier/v2ray-rules-dat/blob/master/LICENSE
+  https://github.com/Loyalsoldier/v2ray-rules-dat/blob/master/.github/workflows/run.yml
+  https://github.com/v2fly/domain-list-community/blob/master/LICENSE
+  https://github.com/gfwlist/gfwlist/blob/master/COPYING.txt
+- reject.txt also draws on EasyList China and EasyList, AdGuard DNS filter,
+  Peter Lowe's ad and tracking server list, and Dan Pollock's hosts file.
+  The EasyList authors (https://easylist.to/), EasyList license and scope:
+  https://easylist.to/pages/licence.html
+  https://github.com/AdguardTeam/AdGuardSDNSFilter
+  https://pgl.yoyo.org/adservers/
+  Dan Pollock: https://someonewhocares.org/hosts/
+  Dan Pollock's hosts file permits non-commercial copying and distribution
+  with attribution and the original URL. Review terms and obtain any needed
+  permission before commercial redistribution of the aggregated reject list.
+- cncidr.txt, lancidr.txt and telegramcidr.txt come from Loyalsoldier/geoip,
+  which lists CC BY-SA 4.0 and GPL-3.0. The current build takes CN ranges from
+  gaoyifan/china-operator-ip, LAN ranges from its built-in private input, and
+  Telegram ranges from Telegram's published ranges and MaxMind GeoLite2 ASN data.
+  This product includes GeoLite2 data created by MaxMind, available from
+  https://www.maxmind.com/.
+  https://www.maxmind.com/en/geolite2/eula
+  https://github.com/Loyalsoldier/geoip/blob/master/README.md#license
+  https://github.com/Loyalsoldier/geoip/blob/master/config.json
+  https://github.com/gaoyifan/china-operator-ip/blob/master/LICENSE
+  https://core.telegram.org/resources/cidr.txt
+
+Apply the applicable source notices and distribution terms to each dataset.
+The main project license does not grant rights over separately licensed inputs.

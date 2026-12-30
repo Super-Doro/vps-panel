@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f7f8fa" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0d1017" media="(prefers-color-scheme: dark)">
+  <title>VPS 控制台</title>
+  <link rel="stylesheet" href="/assets/style.css?v=15">
+  <script src="/assets/app.js?v=16" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳转到主要内容</a>
+  <div id="boot" class="boot" role="status">正在连接控制台…</div>
+
+  <section id="login-view" class="login-view" hidden aria-labelledby="login-heading">
+    <div class="login-card">
+      <h1 id="login-heading">控制台</h1>
+      <p class="login-subtitle">登录以管理订阅、流量与规则</p>
+      <form id="login-form">
+        <label for="username">用户名</label>
+        <input id="username" name="username" autocomplete="username" required maxlength="128" placeholder="请输入用户名">
+        <label for="password">密码</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" required placeholder="请输入密码">
+        <p id="login-error" class="form-error" role="alert"></p>
+        <button class="button primary" type="submit">登录</button>
+      </form>
+    </div>
+  </section>
+
+  <div id="dashboard" hidden>
+    <main id="main-content" class="dashboard-main">
+      <div class="page-head">
+        <div class="connection"><span id="connection-dot" class="status-dot"></span><span id="connection-text">连接中</span><span id="updated-at" class="muted"></span></div>
+        <button id="logout" class="button quiet" type="button">退出登录</button>
+      </div>
+      <section id="overview" aria-labelledby="overview-heading">
+        <h1 id="overview-heading" class="sr-only">运行概览</h1>
+        <p id="metrics-error" class="inline-error" role="status" hidden></p>
+
+        <div class="metrics-grid">
+          <article class="metric"><span class="metric-tag">CPU</span><h2>CPU 使用率</h2><p class="metric-value" id="cpu-value">—</p></article>
+          <article class="metric"><span class="metric-tag">MEM</span><h2>内存</h2><p class="metric-value" id="memory-value">—</p><p class="metric-detail" id="memory-detail">等待数据</p></article>
+          <article class="metric"><span class="metric-tag">DISK</span><h2>存储</h2><p class="metric-value" id="disk-value">—</p><p class="metric-detail" id="disk-detail">等待数据</p></article>
+          <article class="metric"><span class="metric-tag">SWAP</span><h2>交换空间</h2><p class="metric-value" id="swap-value">—</p><p class="metric-detail" id="swap-detail">等待数据</p></article>
+        </div>
+
+        <div class="traffic-grid">
+          <article class="network-panel">
+            <div class="panel-heading"><h2>网络速率</h2><div class="network-values"><div><span class="legend rx">入站 RX</span><strong id="rx-rate">—</strong></div><div><span class="legend tx">出站 TX</span><strong id="tx-rate">—</strong></div></div></div>
+            <div class="chart-wrap"><canvas id="network-chart" role="img" aria-label="最近采样的入站与出站网络速率折线图"></canvas></div>
+            <div class="network-totals"><span>系统累计接收 <strong id="rx-total">—</strong></span><span>系统累计发送 <strong id="tx-total">—</strong></span></div>
+          </article>
+          <article class="allowance-panel">
+            <div class="panel-heading"><h2>服务器出站流量</h2><span id="month-period" class="muted">等待数据</span></div>
+            <p class="allowance-value" id="month-used">—</p><p class="muted allowance-caption">单向计费 · 仅计入出站 TX</p>
+            <div id="allowance-bar" class="meter" role="progressbar" aria-label="本期出站流量用量" aria-valuemin="0" aria-valuemax="100"><span></span></div>
+            <dl class="compact-list"><div><dt>流量额度</dt><dd id="month-allowance">—</dd></div><div><dt>剩余流量</dt><dd id="month-remaining">—</dd></div><div><dt>本期入站 / 出站</dt><dd id="month-split">—</dd></div></dl>
+          </article>
+        </div>
+      </section>
+
+      <section class="speedtest-panel" aria-labelledby="speedtest-heading">
+        <div class="panel-heading">
+          <h2 id="speedtest-heading">网络测速</h2>
+          <div class="speedtest-mode" role="group" aria-label="测速对象">
+            <button id="speedtest-mode-server" class="mode-btn active" type="button" aria-pressed="true">服务器</button>
+            <button id="speedtest-mode-client" class="mode-btn" type="button" aria-pressed="false">本机</button>
+          </div>
+        </div>
+        <div class="speedtest-grid">
+          <div class="speedtest-tile"><span class="speedtest-label">延迟</span><strong id="speedtest-latency">—</strong><small>ms</small></div>
+          <div class="speedtest-tile"><span class="speedtest-label">下载</span><strong id="speedtest-down">—</strong><small>Mbps</small></div>
+          <div class="speedtest-tile"><span class="speedtest-label">上传</span><strong id="speedtest-up">—</strong><small>Mbps</small></div>
+        </div>
+        <div class="speedtest-footer">
+          <p id="speedtest-status" class="muted" role="status"></p>
+          <button id="speedtest-run" class="button primary" type="button">开始测速</button>
+        </div>
+      </section>
+
+      <section id="subscriptions" class="subscriptions-panel" aria-labelledby="subscriptions-heading">
+        <div class="panel-heading"><h2 id="subscriptions-heading">订阅管理 <span id="user-count" class="count">0</span></h2><button id="add-user" class="button primary" type="button">创建订阅</button></div>
+        <div class="table-scroll"><table><caption class="sr-only">订阅列表，可编辑、启停、分享或删除订阅</caption><thead><tr><th scope="col">订阅 / 状态</th><th scope="col">分享</th><th scope="col">共享速率</th><th scope="col">合计流量</th><th scope="col">到期日期</th><th scope="col">规则模式</th><th scope="col">管理</th></tr></thead><tbody id="users-body"></tbody></table></div>
+        <div id="empty-users" class="empty-state" hidden><p class="muted">还没有订阅。</p><button id="empty-add-user" class="button secondary" type="button">创建订阅</button></div>
+      </section>
+
+      <div class="bottom-grid">
+        <section id="settings" class="settings-panel" aria-labelledby="settings-heading">
+          <div class="panel-heading"><h2 id="settings-heading">服务器设置</h2><span id="server-expiry" class="expiry-badge">未设置到期日</span></div>
+          <form id="settings-form"><div class="settings-fields"><div class="field"><label for="monthly-gb">月流量额度 <span>GB</span></label><input id="monthly-gb" name="monthly_gb" type="number" min="0" step="any" required><small>0 表示不限制</small></div><div class="field"><label for="billing-day">每月结算日</label><input id="billing-day" name="billing_day" type="number" min="1" max="31" step="1" required><small>按服务器结算周期统计</small></div><div class="field"><label for="server-expires">服务器到期日</label><input id="server-expires" name="expires_on" type="date"><small>手动记录，可留空</small></div></div><div class="form-footer"><p id="settings-error" class="form-error" role="alert"></p><button class="button secondary" type="submit">保存设置</button></div></form>
+        </section>
+        <section class="rules-panel" aria-labelledby="rules-heading"><h2 id="rules-heading">公共规则</h2><dl class="compact-list"><div><dt>规则版本</dt><dd id="rules-commit">—</dd></div><div><dt>最近更新</dt><dd id="rules-updated">—</dd></div></dl><div class="rules-actions"><button id="rules-refresh" class="button secondary" type="button">手动更新</button><a class="button secondary" href="/rules/" target="_blank" rel="noopener noreferrer">打开规则目录 <span aria-hidden="true">↗</span></a><a id="rules-source" class="text-link" hidden target="_blank" rel="noopener noreferrer">规则来源 ↗</a></div><p id="rules-status" class="rules-status" role="status" hidden></p></section>
+      </div>
+      <footer class="page-footer"><span>VPS 控制台</span><span>日期按 Asia/Shanghai 显示</span></footer>
+    </main>
+  </div>
+
+  <dialog id="user-dialog" aria-labelledby="user-dialog-title">
+    <form id="user-form"><div class="dialog-heading"><h2 id="user-dialog-title">创建订阅</h2><button id="close-dialog" class="icon-button" type="button" aria-label="关闭订阅编辑窗口">×</button></div>
+      <div class="field"><label for="user-name">订阅名称</label><input id="user-name" name="name" required maxlength="100" placeholder="例如：个人设备" autocomplete="off"></div>
+      <div class="form-grid"><div class="field"><label for="user-speed">共享速率 <span>Mbps</span></label><input id="user-speed" name="speed_mbps" type="number" min="0" step="any" required><small>0 表示不限制</small></div><div class="field"><label for="user-quota">合计流量 <span>GiB</span></label><input id="user-quota" name="quota_gib" type="number" min="0" step="any" required><small>上传 + 下载，0 表示不限制</small></div></div>
+      <div class="form-grid"><div class="field"><label for="user-expires">到期日期</label><input id="user-expires" name="expires_on" type="date"><small>北京时间当日结束时到期，可留空</small></div><div class="field"><label for="user-rule-mode">规则模式</label><select id="user-rule-mode" name="rule_mode"><option value="whitelist">白名单</option><option value="blacklist">黑名单</option></select></div></div>
+      <label class="checkbox-field"><input id="user-enabled" name="enabled" type="checkbox" checked><span>启用此订阅</span></label>
+      <p id="user-error" class="form-error" role="alert"></p>
+      <div class="dialog-footer"><button id="cancel-dialog" class="button quiet" type="button">取消</button><button id="save-user" class="button primary" type="submit">创建订阅</button></div>
+    </form>
+  </dialog>
+  <dialog id="share-dialog" aria-labelledby="share-title">
+    <div class="dialog-heading"><h2 id="share-title">分享订阅</h2><button id="close-share" class="icon-button" type="button" aria-label="关闭分享窗口" autofocus>×</button></div>
+    <div class="field"><label for="share-format">订阅格式</label><select id="share-format"><option value="links">通用（HTTPS 订阅）</option><option value="shadowrocket">Shadowrocket（HTTPS 订阅）</option><option value="flclash">FlClash 专用</option><option value="clashverge">Clash Verge 专用</option><option value="mihomo">Mihomo / GUI.for.Clash（YAML）</option><option value="singbox">sing-box</option></select></div>
+    <div class="share-qr"><img id="share-qr" width="208" height="208" alt="订阅地址二维码" hidden><p id="share-qr-state" class="muted" role="status">正在生成二维码…</p></div>
+    <p id="share-help" class="muted share-help">可用客户端扫码，或复制地址后在客户端添加 URL 订阅。</p>
+    <div class="field"><label for="share-url">订阅地址</label><textarea id="share-url" rows="2" readonly spellcheck="false"></textarea></div>
+    <div class="share-actions"><a id="open-share-client" class="button secondary" hidden></a><button id="copy-share" class="button primary" type="button">复制地址</button></div>
+    <p id="share-status" class="muted" role="status"></p>
+  </dialog>
+  <dialog id="delete-dialog" aria-labelledby="delete-title">
+    <div class="dialog-heading"><h2 id="delete-title">删除订阅</h2><button id="close-delete" class="icon-button" type="button" aria-label="关闭删除确认窗口">×</button></div>
+    <p class="delete-warning">确定删除订阅「<strong id="delete-name"></strong>」吗？</p>
+    <p class="muted delete-hint">删除后订阅链接立即失效，已连接的设备会被断开，订阅配置和流量记录一并清除，且无法恢复。</p>
+    <div class="dialog-footer"><button id="cancel-delete" class="button quiet" type="button">取消</button><button id="confirm-delete" class="button danger" type="button">确认删除</button></div>
+  </dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>

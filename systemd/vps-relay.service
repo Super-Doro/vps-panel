@@ -1,0 +1,19 @@
+[Unit]
+Description=VPS authenticated per-subscription egress and accounting
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=vps-panel
+Group=vps-panel
+UMask=0077
+ExecStart=/usr/bin/python3 /opt/vps-stack/relay.py --state /var/lib/vps-panel/panel.sqlite3 --secret-file /etc/vps-stack/relay.secret --public-ip __PUBLIC_IP__
+Restart=on-failure
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadWritePaths=/var/lib/vps-panel
+
+[Install]
+WantedBy=multi-user.target

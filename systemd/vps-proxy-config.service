@@ -1,0 +1,6 @@
+[Unit]
+Description=Apply validated Sing-box subscription configuration
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/systemctl reload vps-proxy.service

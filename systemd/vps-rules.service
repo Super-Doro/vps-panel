@@ -1,0 +1,17 @@
+[Unit]
+Description=Synchronize the public Loyalsoldier rule feed
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=vps-rules
+Group=vps-rules
+StateDirectory=vps-rules
+StateDirectoryMode=0755
+ExecStart=/usr/bin/python3 /opt/vps-stack/sync-rules.py --output /var/lib/vps-rules
+TimeoutStartSec=240
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true

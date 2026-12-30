@@ -1,0 +1,9 @@
+// Allow the panel service account to trigger the rules sync service only.
+polkit.addRule(function(action, subject) {
+    if (action.id === "org.freedesktop.systemd1.manage-units" &&
+        subject.user === "vps-panel" &&
+        action.lookup("verb") === "start" &&
+        action.lookup("unit") === "vps-rules.service") {
+        return polkit.Result.YES;
+    }
+});
