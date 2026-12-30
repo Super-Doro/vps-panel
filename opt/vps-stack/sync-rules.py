@@ -152,7 +152,8 @@ def validate_rules(filename, behavior, content):
             valid = PROCESS.fullmatch(entry) and entry.removeprefix("PROCESS-NAME,").strip()
         else:
             pattern = DOMAIN if behavior == "domain" else CIDR
-            valid = entry.startswith("'") and entry.endswith("'") and pattern.fullmatch(entry[1:-1])
+            quote = entry[:1]
+            valid = quote in ("'", '"') and entry[-1:] == quote and pattern.fullmatch(entry[1:-1])
         if not valid:
             raise ValueError(f"{filename}, line {number}: invalid {behavior} entry")
 
